@@ -1,0 +1,68 @@
+/* src/assets/theme.css */
+
+/* 基础重置 */
+body {
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; /* 防止双重滚动条 */
+    font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+#app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* === 复用开源项目的配色方案 === */
+
+/* 默认使用 ExHentai (暗黑模式) */
+:root {
+    background-color: #34353b;
+    color: #f2f2f2;
+
+    /* Element Plus 变量覆盖 */
+    --el-bg-color: #34353b;
+    --el-bg-color-overlay: #3d414b;
+    --el-text-color-primary: #f2f2f2;
+    --el-text-color-regular: #cfd3dc;
+
+    --el-color-primary: #909399; /* 灰色主调 */
+    --el-color-primary-light-3: #6b6d71;
+    --el-color-primary-light-5: #525457;
+    --el-color-primary-light-7: #393a3c;
+
+    --el-border-color: #6e6e6e;
+    --el-border-color-light: #50535b;
+
+    --el-fill-color-light: #3d414b;
+    --el-fill-color-extra-light: #2d2d2f;
+}
+
+/* 如果你想切换到 E-Hentai (羊皮纸模式)，可以在 <html> 标签加 class="e-hentai" */
+html.e-hentai {
+    background-color: #e2e0d2;
+    color: #000;
+
+    --el-bg-color: #e2e0d2;
+    --el-bg-color-overlay: #edebe0;
+    --el-text-color-primary: #5c0d11;
+
+    --el-color-primary: #5c0d11; /* 经典深红 */
+    --el-border-color: #919191;
+    --el-fill-color-light: #edebe0;
+}
+
+/* 滚动条美化 (复用 Webkit 样式) */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--el-border-color);
+    border-radius: 5px;
+}
+::-webkit-scrollbar-track {
+    background: var(--el-fill-color-light);
+}
