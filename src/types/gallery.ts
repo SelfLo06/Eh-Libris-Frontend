@@ -46,4 +46,9 @@ export interface Gallery {
      * 在查询画廊详情或列表时，我们会让后端把关联表的标签搜出来塞进这个 List
      */
     tags?: string[];
+
+    /**
+     * 本地 UI 状态：是否已收藏
+     */
+    favorite?: boolean;
 }

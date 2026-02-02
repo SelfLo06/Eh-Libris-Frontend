@@ -37,7 +37,7 @@ const copyInfo = async () => {
 </script>
 
 <template>
-  <div class="gallery-card" @contextmenu.prevent="copyInfo">
+  <div class="gallery-card" :class="{ favorite: gallery.favorite }" @contextmenu.prevent="copyInfo">
     <p class="gallery-title" :title="displayTitle" @click="$emit('viewDetail')">
       {{ displayTitle }}
     </p>
@@ -56,6 +56,10 @@ const copyInfo = async () => {
       <el-tag class="badge-pagecount" size="small" type="info" effect="dark">
         {{ gallery.filecount }} P
       </el-tag>
+
+      <el-tag v-if="gallery.favorite" class="badge-favorite" size="small" type="warning" effect="dark">
+        收藏
+      </el-tag>
     </div>
 
     <div class="gallery-footer">
@@ -65,7 +69,7 @@ const copyInfo = async () => {
           size="small"
           allow-half
       />
-      <el-icon class="mark-icon"><StarFilled /></el-icon>
+      <el-icon class="mark-icon" :class="{ active: gallery.favorite }"><StarFilled /></el-icon>
     </div>
   </div>
 </template>
@@ -80,6 +84,10 @@ const copyInfo = async () => {
   transition: all 0.3s ease;
   cursor: pointer;
   position: relative;
+}
+.gallery-card.favorite {
+  border-color: #e6a23c;
+  box-shadow: 0 0 0 1px rgba(230, 162, 60, 0.25);
 }
 
 .gallery-card:hover {
@@ -130,6 +138,12 @@ const copyInfo = async () => {
   bottom: 4px;
   opacity: 0.9;
 }
+.badge-favorite {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  opacity: 0.95;
+}
 
 .gallery-footer {
   margin-top: 8px;
@@ -140,5 +154,8 @@ const copyInfo = async () => {
 
 .mark-icon {
   color: var(--el-text-color-regular);
+}
+.mark-icon.active {
+  color: #e6a23c;
 }
 </style>
