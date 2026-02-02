@@ -41,17 +41,27 @@ body {
 }
 
 /* 如果你想切换到 E-Hentai (羊皮纸模式)，可以在 <html> 标签加 class="e-hentai" */
+/* 亮色模式 (羊皮纸) */
 html.e-hentai {
     background-color: #e2e0d2;
     color: #000;
 
+    /* 背景色变量 */
     --el-bg-color: #e2e0d2;
     --el-bg-color-overlay: #edebe0;
-    --el-text-color-primary: #5c0d11;
 
-    --el-color-primary: #5c0d11; /* 经典深红 */
-    --el-border-color: #919191;
-    --el-fill-color-light: #edebe0;
+    /* === 关键修复：补充文字颜色变量 === */
+    --el-text-color-primary: #5c0d11; /* 深红色主标题 */
+    --el-text-color-regular: #333333; /* ✅ 修复点：正文改成深灰色 */
+    --el-text-color-secondary: #666666; /* 次要文字也改成深色 */
+
+    /* 主题色 */
+    --el-color-primary: #5c0d11;
+
+    /* 边框和填充 */
+    --el-border-color: #bfaea0; /* 改成适合羊皮纸的褐色边框 */
+    --el-border-color-lighter: #dcdfe6;
+    --el-fill-color-light: #d6d3c4; /* 表格表头的背景色 (稍微深一点的羊皮纸色) */
 }
 
 /* 滚动条美化 (复用 Webkit 样式) */

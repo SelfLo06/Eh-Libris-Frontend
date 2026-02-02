@@ -14,6 +14,7 @@ export const useGalleryStore = defineStore('gallery', () => {
 
     const searchString = ref('');
     const sortValue = ref('postedDesc');
+    const currentGallery = ref<Gallery | null>(null);
 
     // 映射表
     const cat2letter: Record<string, string> = {
@@ -21,6 +22,8 @@ export const useGalleryStore = defineStore('gallery', () => {
         artist: 'a', female: 'f', male: 'm', mixed: 'x',
         other: 'o', cosplayer: 'cos', misc: 'misc'
     };
+
+    const isDark = ref(localStorage.getItem('theme') !== 'light')
 
     // ==========================
     // 2. Getters (计算属性)
@@ -43,6 +46,24 @@ export const useGalleryStore = defineStore('gallery', () => {
     // ==========================
     // 3. Actions (业务动作)
     // ==========================
+
+    const toggleTheme = () => {
+        isDark.value = !isDark.value
+        // 保存到本地
+        localStorage.setItem('theme', isDark.value ? 'dark' : 'light')
+        // 切换 DOM 类名 (也可以在 App.vue 里 watch 实现，但在这里做更直接)
+        updateHtmlClass()
+    }
+
+    // 初始化设置 class
+    const updateHtmlClass = () => {
+        const html = document.documentElement
+        if (isDark.value) {
+            html.classList.remove('e-hentai') // 暗黑模式移除 'e-hentai' 类
+        } else {
+            html.classList.add('e-hentai')    // 亮色模式添加 'e-hentai' 类
+        }
+    }
 
     /**
      * 加载指定页码的数据
@@ -109,6 +130,13 @@ export const useGalleryStore = defineStore('gallery', () => {
         }
     }
 
+    /**
+     * 设置当前选中的画廊 (用于详情页展示)
+     */
+    function setCurrentGallery(gallery: Gallery) {
+        currentGallery.value = gallery;
+    }
+
     const getDisplayTitle = (gallery: Gallery) => {
         return gallery.titleJpn || gallery.title;
     };
@@ -120,12 +148,18 @@ export const useGalleryStore = defineStore('gallery', () => {
         pageSize,
         isLoading,
         searchString,
+        currentGallery, // <--- 新增导出
         cat2letter,
         // Getters
         displayGalleryList,
         loadedPageCount,
         // Actions
         loadGalleries,
-        getDisplayTitle
+        setCurrentGallery, // <--- 新增导出
+        getDisplayTitle,
+
+        isDark,          // 导出状态
+        toggleTheme,     // 导出切换方法
+        updateHtmlClass  // 导出初始化方法
     };
 });
